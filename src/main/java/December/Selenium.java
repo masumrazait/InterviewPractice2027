@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.Condition;
 
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
@@ -13,12 +12,13 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Selenium {
 
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) throws IOException, InterruptedException {
 		System.setProperty("webdriver.chrome.driver", "./Driver/chromedriver.exe");
 		WebDriver driver = new ChromeDriver();
 		driver.manage().window().maximize();
@@ -39,9 +39,19 @@ public class Selenium {
 		driver.findElement(By.xpath("//input[@name=\"email\"]")).sendKeys("Hr@mannattech.com");
 		driver.findElement(By.xpath("//input[@name=\"password\"]")).sendKeys("Qwerty@123");
 		driver.findElement(By.xpath("//button[text()='Login']")).click();
-		WebDriverWait wait=new WebDriverWait(driver,59);
+		WebDriverWait wait = new WebDriverWait(driver, 59);
 		wait.until(ExpectedConditions.visibilityOfElementLocated((By.xpath("//a[text()='Dashboard']"))));
-		
+		driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
+		List<WebElement> product = driver
+				.findElements(By.xpath("//div[@class=\"product\"]/h4[@class=\"product-name\"]"));
+		Actions action = new Actions(driver);
+		for (WebElement productName : product) {
+			action.moveToElement(productName).build().perform();
+			Thread.sleep(700);
+			String str = productName.getText().replace(" - 1 Kg", "").trim();
+			System.out.println(str);
+
+		}
 		driver.quit();
 	}
 }
