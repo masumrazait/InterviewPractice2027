@@ -49,8 +49,17 @@ public class Selenium {
 			action.moveToElement(productName).build().perform();
 			Thread.sleep(700);
 			String str = productName.getText().replaceAll(" - (1 Kg|1/4 Kg)$", "").trim();
-			System.out.println(str);
-
+			System.out.println("Product name is : " + str);
+			for (int i = 1; i <= 5; i++) {
+				File srcs = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+				FileUtils.copyFile(srcs, new File("./Images/image" + i + ".png"));
+			}
+		}
+		List<WebElement> add = driver.findElements(By.xpath("//div[@class=\"product-action\"]/button"));
+		for (WebElement addToCart : add) {
+			action.moveToElement(addToCart).build().perform();
+			Thread.sleep(800);
+			addToCart.click();
 		}
 		driver.quit();
 	}
