@@ -48,7 +48,7 @@ public class Selenium {
 		for (WebElement productName : product) {
 			action.moveToElement(productName).build().perform();
 			Thread.sleep(700);
-			String str = productName.getText().replace(" - 1 Kg", "").trim();
+			String str = productName.getText().replaceAll(" - (1 Kg|1/4 Kg)$", "").trim();
 			System.out.println(str);
 
 		}
