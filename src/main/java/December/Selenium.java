@@ -61,6 +61,7 @@ public class Selenium {
 			Thread.sleep(800);
 			addToCart.click();
 		}
+		driver.findElement(By.xpath("//a[text()='Flight Booking']")).click();
 		driver.quit();
 	}
 }
