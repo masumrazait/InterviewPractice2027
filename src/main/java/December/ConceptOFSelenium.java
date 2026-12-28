@@ -1,9 +1,13 @@
 package December;
 
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class ConceptOFSelenium {
@@ -17,6 +21,27 @@ public class ConceptOFSelenium {
 		String url = "https://" + username + ":" + password + "@" + "the-internet.herokuapp.com/basic_auth";
 		driver.get(url);
 		driver.findElement(By.xpath("//a[text()='Elemental Selenium']")).click();
+		String pw = driver.getWindowHandle();
+		Set<String> aw = driver.getWindowHandles();
+		Iterator<String> il = aw.iterator();
+		while (il.hasNext()) {
+			String cw = il.next();
+			if (!pw.equalsIgnoreCase(cw)) {
+				driver.switchTo().window(cw);
+				System.out.println(driver.getTitle());
+				List<WebElement> links = driver.findElements(By.tagName("a"));
+				System.out.println(links.size());
+				for (WebElement link : links) {
+					String href = link.getAttribute("href");
+					String text = link.getText();
+					System.out.println("Links are present in webpage: " + href);
+					System.out.println("Text are present in webpage: " + text);
+				}
+				driver.close();
+			}
+		}
+		driver.switchTo().window(pw);
+
 		Thread.sleep(4000);
 		System.out.println(driver.getTitle());
 		driver.quit();
