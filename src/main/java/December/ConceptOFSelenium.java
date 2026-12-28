@@ -9,6 +9,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
 
 public class ConceptOFSelenium {
 	public static void main(String[] args) throws InterruptedException {
@@ -37,6 +38,12 @@ public class ConceptOFSelenium {
 					System.out.println("Links are present in webpage: " + href);
 					System.out.println("Text are present in webpage: " + text);
 				}
+				driver.findElement(By.xpath("(//a[text()='Browse the tips'])[2]")).click();
+				driver.findElement(By.xpath("//button[text()='Beginner']")).click();
+				WebElement Beginner = driver.findElement(By.xpath("//span[text()='Beginner']"));
+				Actions action = new Actions(driver);
+				action.moveToElement(Beginner).build().perform();
+				Thread.sleep(500);
 				driver.close();
 			}
 		}
