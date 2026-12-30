@@ -43,6 +43,7 @@ public class ConceptOFSelenium {
 					System.out.println("Links are present in webpage: " + href);
 					System.out.println("Text are present in webpage: " + text);
 				}
+				Thread.sleep(4000);
 				driver.findElement(By.xpath("(//a[text()='Browse the tips'])[2]")).click();
 				driver.findElement(By.xpath("//button[text()='Beginner']")).click();
 				WebElement Beginner = driver.findElement(By.xpath("//span[text()='Beginner']"));
@@ -65,11 +66,11 @@ public class ConceptOFSelenium {
 			if (!parentW.equalsIgnoreCase(childw)) {
 				driver.switchTo().window(childw);
 				System.out.println(driver.getTitle());
-				List<WebElement> AllLinks = driver.findElements(By.xpath("a"));
+				List<WebElement> AllLinks = driver.findElements(By.tagName("a"));
 				System.out.println(AllLinks.size());
-				for (WebElement allLinkElement : AllLinks) {
-					String hrefs = allLinkElement.getAttribute("href");
-					String texts = allLinkElement.getText();
+				for (WebElement ale : AllLinks) {
+					String hrefs = ale.getAttribute("href");
+					String texts = ale.getText();
 					System.out.println("Links are present in webpage: " + hrefs);
 					System.out.println("Text are present in webpage: " + texts);
 				}
