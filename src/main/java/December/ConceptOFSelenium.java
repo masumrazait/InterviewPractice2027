@@ -48,9 +48,12 @@ public class ConceptOFSelenium {
 			}
 		}
 		driver.switchTo().window(pw);
-
 		Thread.sleep(4000);
 		System.out.println(driver.getTitle());
+		driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
+		driver.findElement(By.xpath("//a[text()='Flight Booking']")).click();
+		String parentW = driver.getWindowHandle();
+
 		driver.quit();
 	}
 }
