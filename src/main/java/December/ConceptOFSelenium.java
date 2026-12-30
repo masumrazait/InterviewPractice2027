@@ -56,12 +56,19 @@ public class ConceptOFSelenium {
 		String parentW = driver.getWindowHandle();
 		Set<String> al = driver.getWindowHandles();
 		Iterator<String> its = al.iterator();
-		while(its.hasNext()) {
-			String childw=its.next();
-			if(!parentW.equalsIgnoreCase(childw)) {
+		while (its.hasNext()) {
+			String childw = its.next();
+			if (!parentW.equalsIgnoreCase(childw)) {
 				driver.switchTo().window(childw);
 				System.out.println(driver.getTitle());
-				
+				List<WebElement> AllLinks = driver.findElements(By.xpath("a"));
+				System.out.println(AllLinks.size());
+				for (WebElement allLinkElement : AllLinks) {
+					String hrefs = allLinkElement.getAttribute("href");
+					String texts = allLinkElement.getText();
+					System.out.println("Links are present in webpage: " + hrefs);
+					System.out.println("Text are present in webpage: " + texts);
+				}
 			}
 		}
 
