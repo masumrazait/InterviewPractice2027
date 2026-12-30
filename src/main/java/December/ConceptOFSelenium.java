@@ -53,6 +53,8 @@ public class ConceptOFSelenium {
 		driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
 		driver.findElement(By.xpath("//a[text()='Flight Booking']")).click();
 		String parentW = driver.getWindowHandle();
+		Set<String> al = driver.getWindowHandles();
+		Iterator<String> its = al.iterator();
 
 		driver.quit();
 	}
