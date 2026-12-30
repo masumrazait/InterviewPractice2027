@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import org.apache.poi.util.SystemOutLogger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -55,6 +56,14 @@ public class ConceptOFSelenium {
 		String parentW = driver.getWindowHandle();
 		Set<String> al = driver.getWindowHandles();
 		Iterator<String> its = al.iterator();
+		while(its.hasNext()) {
+			String childw=its.next();
+			if(!parentW.equalsIgnoreCase(childw)) {
+				driver.switchTo().window(childw);
+				System.out.println(driver.getTitle());
+				
+			}
+		}
 
 		driver.quit();
 	}
