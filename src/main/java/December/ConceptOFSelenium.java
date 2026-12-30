@@ -69,8 +69,11 @@ public class ConceptOFSelenium {
 					System.out.println("Links are present in webpage: " + hrefs);
 					System.out.println("Text are present in webpage: " + texts);
 				}
+				driver.close();
 			}
 		}
+		driver.switchTo().window(pw);
+		Thread.sleep(4000);
 
 		driver.quit();
 	}
