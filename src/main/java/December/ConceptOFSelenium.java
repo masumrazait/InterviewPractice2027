@@ -80,6 +80,8 @@ public class ConceptOFSelenium {
 			}
 		}
 		driver.switchTo().window(pw);
+		System.out.println(driver.getTitle());
+
 		Thread.sleep(4000);
 		driver.quit();
 	}
