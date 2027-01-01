@@ -18,6 +18,10 @@ public class CharacterCount {
 				charc.put(c, 1);
 			}
 		}
-		System.out.println(charc);
+		for (char c : charc.keySet()) {
+			if (charc.get(c) == 2) {
+				System.out.println(c + " -> " + charc.get(c));
+			}
+		}
 	}
 }
